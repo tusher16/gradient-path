@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS AI Practitioner Question Reels &mdash; Gradient Path</title>
+<meta name="description" content="Every practice and mock question for the AWS Certified AI Practitioner exam (AIF-C01) as a short narrated reel: read the scenario, spot the words that decide it, choose, and learn why each wrong option fails. Free, no signup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23C11E5C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230C7A70%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23131C1A%22%2F%3E%3Cpath%20d%3D%22M8%2025C8%2015%2024%2017%2024%207%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<script>try{var t=localStorage.getItem('gradient_path_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/* tokens, diagram and feed styles are copied in by build.js, never edited here */
+/*__TOKENS__*/
+/*__MOTION__*/
+/*__REELCSS__*/
+/* what only the question reels need */
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.card.q{gap:8px}
+/* intro, gate and end cards: centred when they fit, scrollable from the top when they do not */
+.card.plain{justify-content:flex-start; overflow-y:auto; overscroll-behavior:contain}
+.card.plain > :first-child{margin-top:auto}
+.card.plain > :last-child{margin-bottom:auto}
+.card.q .meta{white-space:normal; align-items:flex-start}
+.card.q .meta span:first-child{overflow:visible; text-overflow:clip}
+.card.q .cap{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); min-height:0}
+.card.q .acts .btn{padding:6px 11px; min-height:34px; font-size:.74rem}
+.beat{font-size:1.15rem !important; line-height:1.2}
+
+/* the stage: one pane per beat; the diagram collapses while the text has the floor */
+.stage{flex:1 1 0; min-height:0; display:flex; flex-direction:column; gap:12px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin}
+.pn{display:none}
+[data-phase="scn"] .p-scn, [data-phase="dec"] .p-dec, [data-phase="opt"] .p-opt, [data-phase="gap"] .p-opt,
+[data-phase="ans"] .p-ans, [data-phase="elim"] .p-cur, [data-phase="rule"] .p-rule{display:block}
+.card .mo.dia{flex:0 0 0; min-height:0; height:0; padding:0; margin:0; opacity:0; overflow:hidden; transition:opacity .3s ease-out}
+[data-phase="dec"] .mo.dia, [data-phase="ans"] .mo.dia, [data-phase="elim"] .mo.dia, [data-phase="rule"] .mo.dia{flex:0 1 auto; min-height:118px; height:auto; padding:10px 12px; opacity:1}
+.card .mo.dia svg{width:100%; height:100%}
+/* the panel hugs its drawing: no taller than the drawing is at this card width */
+.card .mo.dia{--svgw:calc(min(100vw, 470px) - 56px); max-height:calc(var(--ar) * var(--svgw) + 22px)}
+/* on a phone the drawing bleeds toward the card edge: about 10% larger type in the diagram */
+@media (max-width:640px){ .card.q .mo.dia{--svgw:calc(100vw - 24px); margin-inline:-10px; padding-inline:6px} }
+.lab{display:block; font-family:var(--mono); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--meta); margin-bottom:5px}
+.qt,.lead{margin:0; font-size:1.12rem; line-height:1.5}
+.qt{font-size:1.2rem}
+.stage .a{opacity:0}
+.stage .a.on{opacity:1; animation:moIn .5s cubic-bezier(.16,1,.3,1) var(--o,0s) both}
+.stage mark.kw.a{opacity:1}
+mark.kw{background:linear-gradient(var(--signal-soft),var(--signal-soft)) no-repeat 0 100% / 0% 100%; color:var(--ink); border-radius:3px; padding:0 2px; margin:0 -2px; font-weight:600}
+.stage mark.kw.a.on{animation:kwIn .6s ease-out var(--o,0s) both}
+@keyframes kwIn{to{background-size:100% 100%}}
+.ops{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.ops li{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.95rem; line-height:1.45}
+.ops.dense li{padding:6px 0; font-size:.86rem; line-height:1.35}
+.lt{font-family:var(--mono); font-weight:600; width:24px; height:24px; border-radius:50%; background:var(--sunk); color:var(--ink); display:inline-grid; place-items:center; font-size:.76rem}
+.lt.ok{background:var(--memory); color:var(--surface)} .lt.no{background:var(--signal); color:var(--surface)}
+.gapui{display:none; position:relative; overflow:hidden; width:100%; margin-top:12px; min-height:46px; align-items:center; justify-content:center;
+  border:1px solid var(--memory); border-radius:999px; background:var(--surface); font-family:var(--mono); font-size:.86rem; color:var(--ink)}
+.gapping .gapui{display:flex}
+.gbar{position:absolute; inset:0 auto 0 0; width:0; background:var(--memory-soft)}
+.gapping .gbar{animation:gapFill 5s linear forwards}
+@keyframes gapFill{to{width:100%}}
+.gt{position:relative}
+.ar{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+.ar:first-child{border-top:0; padding-top:0}
+.at{margin:0; font-weight:600; font-size:1rem; line-height:1.4; color:var(--memory)}
+.aw{margin:4px 0 0; font-size:.95rem; line-height:1.5}
+.el:not([hidden]){animation:moIn .4s cubic-bezier(.16,1,.3,1) both}
+.eo{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; align-items:start}
+.ot{margin:2px 0 0; font-size:.95rem; line-height:1.45; color:var(--ink-2); text-decoration:line-through; text-decoration-color:var(--signal); text-decoration-thickness:2px}
+.ew{margin:10px 0 0; font-size:1.02rem; line-height:1.5}
+.ee{margin:8px 0 0; font-size:.95rem; line-height:1.5}
+.ee .lab{display:inline; margin:0 6px 0 0; color:var(--memory)}
+.p-rule .hk{margin:0; font-family:var(--display); font-weight:700; font-size:1.3rem; line-height:1.3; color:var(--memory); min-height:0}
+.gate-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.gate-list li{border-bottom:1px solid var(--line)}
+.gate-list a{display:flex; justify-content:space-between; gap:8px; padding:9px 2px; text-decoration:none; font-size:.9rem}
+.gate-list .c{font-family:var(--mono); color:var(--meta); font-size:.74rem; padding-top:3px}
+.warn{padding:12px 14px; border-left:3px solid var(--signal); background:var(--signal-soft); color:var(--ink) !important; font-size:.95rem}
+.gq{fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.gq.out{color:var(--memory)} .gq.dim{color:var(--meta)}
+
+/* diagram pieces that are specific to question scenes */
+.mo text.chp{font-size:14px; fill:var(--ink)} .mo text.chp.lb.m{fill:var(--memory); font-weight:600}
+.mo text.lbx{font-family:var(--mono); font-size:13.5px; fill:var(--meta)}
+.mo text.bdg{font-family:var(--mono); font-size:12px; font-weight:600; fill:var(--surface)}
+.mo text.rowt{font-size:15px; font-weight:600; fill:var(--ink)}
+.mo text.note{font-size:13.5px; fill:var(--signal); font-weight:600}
+.mo text.note2{font-size:13px; fill:var(--ink-2); font-weight:400}
+.mo text.val{font-family:var(--mono); font-size:16px; font-weight:600; fill:var(--ink)}
+.mo text.tick{font-size:18px; font-weight:700; fill:var(--memory); text-anchor:middle}
+.mo .strike{stroke-width:2.6}
+.mo .bar{fill:none; stroke-width:30; stroke-linecap:butt}
+.mo .bar.m{stroke:var(--memory)} .mo .bar.s{stroke:var(--signal)}
+.mo .qfail{fill:none; stroke:var(--signal); stroke-width:2; stroke-dasharray:5 4}
+.mo .qok{fill:none; stroke:var(--memory); stroke-width:2.5}
+.mo .gate{fill:var(--ink-2)} .mo .gate.ctlg{fill:var(--memory)}
+.mo .frame{fill:none; stroke:var(--memory); stroke-width:2; stroke-dasharray:6 4}
+@media (max-width:420px){ .bar .home span{display:none} }
+@media (prefers-reduced-motion:reduce){ .gapping .gbar{animation:none; width:100%} .el:not([hidden]){animation:none} .stage .a.on,.stage mark.kw.a.on{animation:none} mark.kw{background-size:100% 100%} }
+</style></head>
+<body>
+
+<header class="bar"><div class="bar-in">
+  <a class="home" href="/aws-ai-practitioner"><b class="long">AWS AI Practitioner</b><b class="short">AIF-C01</b> <span>/ Question reels</span></a>
+  <button class="tog" type="button" id="sound" aria-pressed="false">Sound</button>
+  <button class="tog" type="button" id="auto" aria-pressed="true">Auto next</button>
+  <button class="tog" type="button" id="theme">Theme</button>
+</div></header>
+
+<main class="feed" id="feed" aria-label="Question reels"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+(function(){
+'use strict';
+/*__HELPERS__*/
+const SETS = [['P', 'Practice'], ['A', 'Mock A'], ['B', 'Mock B']];
+const setCount = (s) => T.filter(t => t.set === s).length;
+const firstOf = (s, d) => (T.find(t => t.set === s && t.d === d) || {}).id;
+const domCount = (s, d) => T.filter(t => t.set === s && t.d === d).length;
+
+// ---------- render ----------
+let html = `<section class="reel" id="intro"><div class="card plain">
+  <h1>${DATA.complete ? DATA.total + ' exam questions, taught' : 'Question reels (pilot)'}</h1>
+  <p>Each reel takes one question: the scenario with its deciding words lit up, what it is really asking, every option, five seconds to think, then the answer and why each wrong option fails. Swipe up, or press the down arrow, for the next.</p>
+  ${DATA.complete ? '' : `<p class="warn"><b>Pilot build.</b> ${T.length} of ${DATA.total} questions are here so far, one per kind of diagram.</p>`}
+  <div class="row"><button class="btn go" type="button" id="start-sound">Start with sound</button><button class="btn" type="button" id="start-muted">Watch muted</button></div>
+  <ol class="doms">${[1,2,3,4,5].filter(d => domCount('P', d)).map(d => `<li><a href="#r-${firstOf('P', d)}" data-jump="${firstOf('P', d)}"><span class="n">${d}</span><span>Practice &middot; ${esc(DOMS[d][0])}</span><span class="c">${domCount('P', d)} reels</span></a></li>`).join('')}
+    <li><a href="#r-gate-a" data-jump="gate-a"><span class="n">A</span><span>Mock A &middot; reveals its answers</span><span class="c">${setCount('A') || 65} reels</span></a></li>
+    <li><a href="#r-gate-b" data-jump="gate-b"><span class="n">B</span><span>Mock B &middot; reveals its answers</span><span class="c">${setCount('B') || 65} reels</span></a></li></ol>
+  <p class="note">Narration is recorded with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>; if a clip is missing, your browser&rsquo;s own voice reads that part. Every question is original to Gradient Path. To sit them as an exam first, use the <a href="/aws-ai-practitioner#mocks">study page</a>.</p>
+</div></section>`;
+const gate = (s, name) => `<section class="reel" id="r-gate-${s.toLowerCase()}"><div class="card plain">
+  <h1>${name}: take it first</h1>
+  <p class="warn">Take this mock on the study page first; these reels reveal its answers.</p>
+  <p>A mock only measures you once. If you watch these first, you will remember the answers instead of working them out.</p>
+  <div class="row"><a class="btn go" href="/aws-ai-practitioner#mocks">Take ${name} on the study page</a>${setCount(s) ? `<button class="btn" type="button" data-jump="${firstOf(s, T.find(t => t.set === s).d)}">I have taken it: show the reels</button>` : ''}</div>
+  ${setCount(s) ? `<ol class="gate-list">${[1,2,3,4,5].filter(d => domCount(s, d)).map(d => `<li><a href="#r-${firstOf(s, d)}" data-jump="${firstOf(s, d)}"><span>${d} &middot; ${esc(DOMS[d][0])}</span><span class="c">${domCount(s, d)}</span></a></li>`).join('')}</ol>` : `<p class="note">Pilot: the ${name} reels are not built yet.</p>`}
+  <button class="btn" type="button" data-jump="intro">Back to the start</button>
+</div></section>`;
+let prevSet = '';
+T.forEach((t, i) => {
+  if (t.set !== prevSet) { if (t.set === 'A') html += gate('A', 'Mock A'); if (t.set === 'B') html += gate('B', 'Mock B'); prevSet = t.set; }
+  const m = DATA.motion[t.id], name = SETS.find(s => s[0] === t.set)[1];
+  html += `<article class="reel" id="r-${t.id}" data-i="${i}" data-nw="${t.nw}" data-phase="scn" aria-label="${esc(t.title)}"><div class="card q">
+    <div class="meta"><span>${name} &middot; Domain ${t.d} &middot; ${esc(DOMS[t.d][0])}</span><span class="num">${t.n} / ${t.total}</span></div>
+    <h2 class="beat">Scenario</h2>
+    ${DATA.stage[t.id]}
+    <div class="seg" aria-hidden="true">${m.steps.map(() => '<i></i>').join('')}<i></i></div>
+    <p class="cap" aria-live="polite"></p>
+    <div class="acts"><button class="btn" type="button" data-act="pause">Pause</button><button class="btn" type="button" data-act="replay">Replay</button>
+      <a class="btn" href="/aws-ai-practitioner#t-${t.topic}">Topic</a><button class="btn" type="button" data-act="link">Copy link</button></div>
+  </div></article>`;
+});
+if (!DATA.complete) { if (!T.some(t => t.set === 'A')) html += gate('A', 'Mock A'); if (!T.some(t => t.set === 'B')) html += gate('B', 'Mock B'); }
+html += `<section class="reel" id="end"><div class="card plain">
+  <h1>${DATA.complete ? 'That&rsquo;s all ' + DATA.total + '.' : 'End of the pilot.'}</h1>
+  <p>Now test yourself on the study page: timed mocks, and every miss explained.</p>
+  <div class="row"><a class="btn go" href="/aws-ai-practitioner#mocks">Mock exams</a><a class="btn" href="/aws-ai-practitioner-services-reels">Service reels</a><button class="btn" type="button" data-jump="intro">Back to the start</button></div>
+</div></section>`;
+$('#feed').innerHTML = html;
+/*__PLAYER__*/
+
+// ---------- the beats: the player announces each step, the stage shows the matching pane ----------
+const BEAT = ['Scenario', 'What it asks', 'Options', 'Think', 'Answer'];
+$$('article.reel').forEach(r => r.addEventListener('reelstep', e => {
+  const k = e.detail.k, nw = +r.dataset.nw;
+  const phase = k === 0 ? 'scn' : k === 1 ? 'dec' : k === 2 ? 'opt' : k === 3 ? 'gap' : k === 4 ? 'ans' : k < 5 + nw ? 'elim' : 'rule';
+  r.dataset.phase = phase;
+  $$('.el', r).forEach(el => { el.hidden = !(phase === 'elim' && +el.dataset.w === k - 5); });
+  const cur = $$('.el', r)[k - 5];
+  $('.beat', r).textContent = phase === 'elim' ? 'Cross out ' + $('.lt', cur).textContent : phase === 'rule' ? 'Exam rule' : BEAT[k];
+}));
+})();
+</script>
+</body></html>

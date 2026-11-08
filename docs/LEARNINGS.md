@@ -61,3 +61,12 @@ Two AI reviews of the AIF-C01 page were applied. Gemini's "missing" list was hal
 ## [impact: medium] A hidden preview pane freezes the page, so it cannot judge motion
 
 In a hidden browser pane `requestAnimationFrame` and IntersectionObserver stall while timers and scripts keep going, so a healthy page looks stuck or half drawn, and a script-only check still passes. Before calling something a motion or scroll bug, test `requestAnimationFrame`; then verify in a browser that renders, such as headless Chrome through Playwright, and sample `document.getAnimations()` rather than trusting screenshot timing. That sampling is what exposed the Replay bug (#38).
+
+## 2026-11-07 — A pilot's measured numbers beat a pre-pilot estimate, in both directions
+
+The question reels estimate said about 75 seconds of speech and 56 MB for the full feed; the pilot's five reels measured about 110 seconds each and projected 79 MB; the finished 187 came to 62.6 MB because the average clip was shorter than the pilot's. Lesson: put a measured figure in front of the owner before a long recording run, and re-measure when the real content exists. Source: `generator/cert/aif-c01/qr/`.
+
+## 2026-11-07 — Write content to the validator's limits, not after them
+
+The first pass of each batch of reel text failed the build on the same few rules (labels over 28 characters, a deciding phrase copied from an option rather than the stem, a rule over 110 characters, a reason that never named its option): 28, 29 and 14 errors in the first three batches. Each error was cheap to fix but would have been cheaper not to write. Lesson: when a generator validates authored text, put its limits at the top of the authoring brief and check them while writing. Source: `generator/cert/aif-c01/question-reels.js`.
+

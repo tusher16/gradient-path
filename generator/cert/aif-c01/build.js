@@ -18,6 +18,9 @@ const { ZONES, GLYPHS, COVERED_ELSEWHERE } = require('./services.js');
 const SHEET_OUT = path.join(HERE, '..', '..', '..', 'aws-ai-practitioner-services.html');
 const SVC_REELS_OUT = path.join(HERE, '..', '..', '..', 'aws-ai-practitioner-services-reels.html');
 const serviceReels = require('./service-reels.js');
+const questionReels = require('./question-reels.js');
+const QR_DATA = require('./question-reels-data.js');
+const QR_OUT = path.join(HERE, '..', '..', '..', 'aws-ai-practitioner-question-reels.html');
 
 // Mock blueprint: 13/16/18/9/9 = 65, the 20/24/28/14/14 weights of 65.
 const MOCK_SPLIT = { 1: 13, 2: 16, 3: 18, 4: 9, 5: 9 };
@@ -139,11 +142,18 @@ const AUDIO_DIR = path.join(HERE, '..', '..', '..', 'audio', 'aif-c01');
 const segs = TOPICS.map((t) => [...MOTION[t.id].steps.map((s, k) => (k === 0 ? t.title + '. ' : '') + s), 'Remember. ' + t.hook]);
 const key = (text) => crypto.createHash('sha1').update(VOICE + '|' + text).digest('hex').slice(0, 10);
 const script = TOPICS.flatMap((t, i) => segs[i].map((text, k) => ({ file: `${t.id}-${k}-${key(text)}.mp3`, text })));
+const topicSegs = script.length;   // the topic reels' own clips, counted before other feeds add theirs
 // Service reels: one per cheat sheet entry, sharing the voice folder under an svc- prefix.
 const SVC = serviceReels({ ZONES, GLYPHS });
 if (SVC.errors.length) { console.error(SVC.errors.map((e) => '  ✗ ' + e).join('\n')); process.exit(1); }
 const svcFile = (id, k, text) => `svc-${id}-${k}-${key(text)}.mp3`;
 for (const t of SVC.topics) SVC.segs[t.id].forEach((text, k) => script.push({ file: svcFile(t.id, k, text), text }));
+// Question reels: one reel per practice or mock question, qr- prefix. The thinking gap (step 3) is
+// silent, so it has no clip. These clips are recorded at 32 kbps (see tts/narrate.py).
+const QR = questionReels({ QUESTIONS, TOPICS, DATA: QR_DATA, GLYPHS, ZONES });
+if (QR.errors.length) { console.error(QR.errors.map((e) => '  ✗ ' + e).join('\n')); console.error(`${QR.errors.length} error(s) in the question reels; nothing written.`); process.exit(1); }
+const qrFile = (id, k, text) => `qr-${id}-${k}-${key(text)}.mp3`;
+QR.topics.forEach((t, i) => QR.segs[i].forEach((text, k) => { if (text) script.push({ file: qrFile(t.id, k, text), text, br: '32k' }); }));
 fs.writeFileSync(path.join(HERE, 'tts', 'script.json'), JSON.stringify({ voice: VOICE, segments: script }, null, 1));
 const have = new Set(fs.existsSync(AUDIO_DIR) ? fs.readdirSync(AUDIO_DIR) : []);
 const audio = {}; let recorded = 0;
@@ -167,6 +177,21 @@ const svcReels = fs.readFileSync(path.join(HERE, 'service-reels.html'), 'utf8')
   .replace('/*__PLAYER__*/', () => block('player', rtpl))
   .replace('/*__DATA__*/null', () => JSON.stringify(svcData).replace(/</g, '\\u003c'));
 fs.writeFileSync(SVC_REELS_OUT, svcReels);
+
+// The question reels run the same player too, plus the thinking-gap step, and the page switches
+// panes on the player's reelstep event. Spoken text is long, so the sound-off reading timer is
+// allowed to run to 40 seconds.
+let qrRecorded = 0, qrTotal = 0;
+const qrAudio = {};
+QR.topics.forEach((t, i) => { qrAudio[t.id] = QR.segs[i].map((text, k) => { if (!text) return null; qrTotal++; const f = qrFile(t.id, k, text); if (have.has(f)) { qrRecorded++; return '/audio/aif-c01/' + f; } return null; }); });
+const qrPage = fs.readFileSync(path.join(HERE, 'question-reels.html'), 'utf8')
+  .replace('/*__TOKENS__*/', () => block('tokens')).replace('/*__MOTION__*/', () => block('motion'))
+  .replace('/*__REELCSS__*/', () => block('reelcss', rtpl))
+  .replace('/*__HELPERS__*/', () => block('helpers', rtpl))
+  .replace('/*__PLAYER__*/', () => block('player', rtpl))
+  .replace('/*__DATA__*/null', () => JSON.stringify({ topics: QR.topics, motion: QR.motion, segs: QR.segs, stage: QR.stage, audio: qrAudio, voice: VOICE, maxRead: 40000,
+    domains: DOMAINS, complete: QR.complete, total: QR.total }).replace(/</g, '\\u003c'));
+fs.writeFileSync(QR_OUT, qrPage);
 
 // The service cheat sheet is static markup, so it works without JavaScript and prints whole.
 const escHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -209,5 +234,6 @@ const fmt = (o) => [1, 2, 3, 4, 5].map((d) => o[d] || 0).join('/');
 console.log(`aif-c01: ${TOPICS.length} topics | motion ${Object.keys(MOTION).length} | practice ${QUESTIONS.filter((q) => q.set === 'P').length} | ` +
   `Mock A ${fmt(counts.A)} | Mock B ${fmt(counts.B)} | ${(html.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), OUT)}`);
 console.log(`services: ${allServices.length} services in ${ZONES.length} places | ${(sheet.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), SHEET_OUT)}`);
-console.log(`reels: ${TOPICS.length} reels | narration ${recorded}/${script.length - svcTotal} recorded (${VOICE}) | ${(reels.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), REELS_OUT)}`);
+console.log(`reels: ${TOPICS.length} reels | narration ${recorded}/${topicSegs} recorded (${VOICE}) | ${(reels.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), REELS_OUT)}`);
 console.log(`service reels: ${SVC.topics.length} reels | narration ${svcRecorded}/${svcTotal} recorded (${VOICE}) | ${(svcReels.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), SVC_REELS_OUT)}`);
+console.log(`question reels: ${QR.complete ? 'COMPLETE' : 'PILOT'} ${QR.covered} reels | questions covered ${QR.covered}/${QR.total}${QR.complete ? '' : ' (pilot: not all 187 yet)'} | narration ${qrRecorded}/${qrTotal} recorded (${VOICE}) | ${(qrPage.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), QR_OUT)}`);

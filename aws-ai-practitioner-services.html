@@ -116,6 +116,8 @@ footer{margin:46px 0 34px; padding-top:18px; border-top:1px solid var(--line); f
   header.top .home span{display:none}
 }
 @media (max-width:460px){
+  header.top{flex-wrap:wrap; row-gap:6px}
+  header.top nav{flex-wrap:wrap; gap:6px 14px; white-space:normal; justify-content:flex-end}
   .town{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
 }
@@ -130,7 +132,7 @@ footer{margin:46px 0 34px; padding-top:18px; border-top:1px solid var(--line); f
 <div class="wrap" id="root">
 <header class="top">
   <a class="home" href="/">Gradient Path <span>/ AIF-C01</span></a>
-  <nav aria-label="Pages"><a href="/aws-ai-practitioner">Study page</a><a href="/aws-ai-practitioner-services-reels">Service reels</a><button class="tog" type="button" id="theme">Theme</button></nav>
+  <nav aria-label="Pages"><a href="/aws-ai-practitioner">Study page</a><a href="/aws-ai-practitioner-services-reels">Service reels</a><a href="/aws-ai-practitioner-question-reels">Question reels</a><button class="tog" type="button" id="theme">Theme</button></nav>
 </header>
 <main>
 <h1>One town. 82 services. One job each.</h1>

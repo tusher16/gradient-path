@@ -231,7 +231,7 @@ const clipsOf = (r) => DATA.audio[T[+r.dataset.i].id] || [];
 const firstClip = Object.values(DATA.audio).flat().find(Boolean) || null;
 if (!canSpeak && !firstClip) { $('#sound').disabled = true; $('#sound').title = 'This browser cannot read aloud'; $('#start-sound').hidden = true; }
 function prefetch(r){ if (r && r.matches('article.reel')) clipsOf(r).forEach(u => { if (u) { const a = new Audio(); a.preload = 'auto'; a.src = u; } }); }
-const readTime = (s) => Math.min(7500, Math.max(2600, s.length * 58));
+const readTime = (s) => Math.min(DATA.maxRead || 7500, Math.max(2600, s.length * 58));
 const lastStep = (r) => DATA.motion[T[+r.dataset.i].id].steps.length - 1;
 function speak(text, fin){
   if (!canSpeak) { sleep(readTime(text)).then(fin); return; }
@@ -261,7 +261,16 @@ function reset(r){
   $$('.seg i', r).forEach(s => s.classList.remove('on'));
   $('.cap', r).textContent = ''; $('.hk', r).textContent = '';
 }
-function halt(){ P.tok++; if (canSpeak) speechSynthesis.cancel(); player.onended = player.onerror = null; player.pause(); }
+function halt(){ P.tok++; if (P.cur && P.cur.__skip) P.cur.__skip(); if (canSpeak) speechSynthesis.cancel(); player.onended = player.onerror = null; player.pause(); }
+// a countdown with no narration; a tap on the [data-skip] element ends it early
+function gap(r, tok, secs){
+  return new Promise(res => {
+    let left = secs; const n = $('[data-gapn]', r); if (n) n.textContent = left;
+    const end = () => { clearInterval(iv); r.__skip = null; r.classList.remove('gapping'); res(); };
+    const iv = setInterval(() => { left--; if (n) n.textContent = left; if (left <= 0 || tok !== P.tok) end(); }, 1000);
+    r.__skip = end; r.classList.add('gapping');
+  });
+}
 async function play(r, from = 0){
   halt(); const tok = P.tok; P.cur = r; P.paused = false; P.at = from;
   $('[data-act="pause"]', r).textContent = 'Pause';
@@ -273,12 +282,15 @@ async function play(r, from = 0){
   for (let k = from; k < m.steps.length; k++) {
     if (tok !== P.tok) return;
     P.at = k; show(r, k, false); $('.cap', r).textContent = m.steps[k];
-    await say(DATA.segs[+r.dataset.i][k], tok, clips[k]);
+    r.dispatchEvent(new CustomEvent('reelstep', {detail: {k}}));
+    if (m.gap && m.gap.at === k) await gap(r, tok, m.gap.secs);   // a silent thinking gap, only where a feed asks for one
+    else await say(DATA.segs[+r.dataset.i][k], tok, clips[k]);
   }
   if (tok !== P.tok) return;
   P.at = m.steps.length;
   show(r, m.steps.length, false);
   $$('.seg i', r).forEach(s => s.classList.add('on'));
+  r.dispatchEvent(new CustomEvent('reelstep', {detail: {k: m.steps.length}}));
   $('.hk', r).textContent = t.hook;
   await say(DATA.segs[+r.dataset.i][m.steps.length], tok, clips[m.steps.length]);
   if (tok !== P.tok || !P.auto) return;
@@ -321,6 +333,7 @@ $('#start-sound').addEventListener('click', () => { soundOn(true); go($('article
 $('#start-muted').addEventListener('click', () => { soundOn(false); go($('article.reel')); });
 $('#feed').addEventListener('click', async e => {
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); go(j.dataset.jump === 'intro' ? $('#intro') : $('#r-' + j.dataset.jump)); return; }
+  const sk = e.target.closest('[data-skip]'); if (sk) { const rr = sk.closest('article.reel'); if (rr && rr.__skip) rr.__skip(); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
   const r = a.closest('article.reel');
   if (a.dataset.act === 'pause') pause(r);

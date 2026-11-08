@@ -39,6 +39,11 @@ SAY = [
     (r'\bAIF-C01\b', 'A I F, C zero one'), (r'\bKiro\b', 'Keero'),
     (r'\bpgvector\b', 'P G vector'), (r'\bk-NN\b', 'K N N'), (r'\.NET\b', 'dot net'), (r'\bCI/CD\b', 'C I, C D'),
     (r'\bA2I\b', 'A 2 I'), (r'\bJSON\b', 'jay-son'), (r'\bPostgreSQL\b', 'Postgres Q L'), (r'\bCVEs\b', 'C V Es'),
+    (r'\bMacie\b', 'May see'), (r'\bS3\b', 'S 3'), (r'\$(\d(?:[\d,]*\d)?)', r'\1 dollars'), (r'(\d)%', r'\1 percent'),
+    (r'\bIAM\b', 'I A M'), (r'\bEC2\b', 'E C 2'),                  # question reels
+    (r'\bSHAP\b', 'shap'), (r'\bJSONL\b', 'jay-son L'), (r'\bSOC\b', 'sock'), (r'\bISO\b', 'eye so'), (r'\bWAF\b', 'waff'),
+    (r'\s⊂\s', ' is inside '), (r'R²', 'R squared'), (r'bedrock:\*', 'bedrock star'), (r'bedrock:', 'bedrock '),
+    (r'\b(\d+) MB\b', r'\1 megabytes'), (r'\b(\d+) GB\b', r'\1 gigabytes'), (r'\bn-gram', 'n gram'),
     (r'([a-z])([A-Z])', r'\1 \2'),   # SageMaker -> Sage Maker, CloudTrail -> Cloud Trail
 ]
 
@@ -75,7 +80,7 @@ def main():
             wav = pathlib.Path(tmp) / 'seg.wav'
             sf.write(wav, audio, RATE)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(wav), '-ac', '1', '-ar', str(RATE),
-                            '-codec:a', 'libmp3lame', '-b:a', '48k', str(OUT / s['file'])], check=True)
+                            '-codec:a', 'libmp3lame', '-b:a', s.get('br', '48k'), str(OUT / s['file'])], check=True)
             secs = len(audio) / RATE
             total += secs
             print(f'[{n}/{len(todo)}] {secs:5.1f}s  {s["file"]}')
