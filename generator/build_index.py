@@ -101,65 +101,12 @@ def main():
     # rebuilt from a stored template, so re-running is idempotent
     src = open(_os.path.join(ROOT, 'templates', 'index-base.html')).read()
 
-    # --- the live module grid: append cards 05 and 06 -----------------------
-    new_cards = '''    <a class="mod" href="05-statistics.html" style="--mc:var(--m05)">
-      <div class="mod-top"><span class="mod-n">MODULE 05</span><span class="pill live">Live</span>
-        <span class="pill">ML foundations</span></div>
-      <h2>Statistics &amp; Probability</h2>
-      <p>Distributions and Bayes through A/B tests and LLM evaluation: not the p-value, but <b>the question after it</b>.</p>
-      <ul class="facts"><li>40 topics</li><li>4 tiers</li><li>120 drill questions</li><li>44 prompts</li></ul>
-      <div class="prog"><span>Marked solid</span><b id="p-stats">0 / 40</b></div>
-      <div class="bar"><i id="b-stats"></i></div>
-      <span class="go">Open module &rarr;</span>
-    </a>
-    <a class="mod" href="06-system-design.html" style="--mc:var(--m06)">
-      <div class="mod-top"><span class="mod-n">MODULE 06</span><span class="pill live">Live</span>
-        <span class="pill">System design</span></div>
-      <h2>ML &amp; GenAI System Design</h2>
-      <p>Twelve building blocks, then ten designs worked end to end, scored on <b>which constraint binds, in numbers</b>.</p>
-      <ul class="facts"><li>22 designs</li><li>4 tiers</li><li>66 drill questions</li><li>26 prompts</li></ul>
-      <div class="prog"><span>Marked solid</span><b id="p-sd">0 / 22</b></div>
-      <div class="bar"><i id="b-sd"></i></div>
-      <span class="go">Open module &rarr;</span>
-    </a>
-    <a class="mod" href="/aws-ai-practitioner">
-      <div class="mod-top"><span class="mod-n">CERT PREP</span><span class="pill live">Live</span>
-        <span class="pill">AWS AIF-C01</span></div>
-      <h2>AWS AI Practitioner in 14 Days</h2>
-      <p>A day-by-day plan, thirty topics and two timed 65-question mocks in the exam&rsquo;s own domain weights, built around <b>matching a business problem to the right AWS service</b>.</p>
-      <ul class="facts"><li>30 topics</li><li>160 questions</li><li>2 mock exams</li><li>65 prompts</li></ul>
-      <span class="go">Open the plan &rarr;</span>
-    </a>
-'''
-    anchor = '''      <span class="go">Open module &rarr;</span>
-    </a>
-  </div>
-</div>
-
-<div class="shell" style="padding-top:20px">
-  <p class="sect">Being built</p>'''
-    assert anchor in src
-    src = src.replace(anchor, '''      <span class="go">Open module &rarr;</span>
-    </a>
-''' + new_cards + '''  </div>
-</div>
-
-<div class="shell" style="padding-top:20px">
-  <p class="sect">Being built</p>''')
-
-    # --- shrink "Being built" to module 07 only ----------------------------
-    i = src.index('<p class="sect">Being built</p>')
-    j = src.index('</div>\n</div>', src.index('<div class="grid">', i))
-    src = src[:src.index('<div class="grid">', i)] + '''<div class="grid">
-    <div class="mod placeholder">
-      <div class="mod-top"><span class="mod-n">MODULE 07</span><span class="pill soon">Next up</span>
-        <span class="pill">Infrastructure</span></div>
-      <h2>Data &amp; Serving Infrastructure</h2>
-      <p>Docker, Kubernetes, the pipeline that feeds a model, and the parts of a backend an AI
-        engineer is still expected to know.</p>
-      <span class="go">Not yet</span>
-    </div>
-  ''' + src[j:]
+    # The template is the whole page: cards, copy and design live there and are
+    # edited there (TASKS #27). This script only refreshes the data the hub
+    # computes from the built modules, so a rebuild never drops a hand edit.
+    for pat in (r'var MODULES = \[.*?\];', r'var PATH = \[.*?\];', r'var TOTAL = \d+;'):
+        if len(re.findall(pat, src, flags=re.S)) != 1:
+            raise SystemExit(f'index-base.html needs exactly one {pat!r}')
 
     # --- the data the hub runs on ------------------------------------------
     src = re.sub(r'var MODULES = \[.*?\];', 'var MODULES = ' + json.dumps(mods_js) + ';', src, flags=re.S)

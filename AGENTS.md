@@ -69,8 +69,8 @@ python3 assemble.py content/mod05 mod05.py 05-statistics.html
 python3 katexify.py 05-statistics.html
 python3 build_index.py
 # mod07 has a CFG (generator/mod07.py); mod08 does NOT — TASKS.md #7.
-# WARNING 2026-10-30: build_index.py currently DELETES committed audit content
-# from index.html (template drift) — do not run it until TASKS.md #27 is done.
+# build_index.py refreshes only the hub's data; the page itself lives in
+# generator/templates/index-base.html — edit that, never index.html (TASKS.md #27).
 
 # Rebuild the AWS AI Practitioner page (validates, then writes the root HTML)
 node generator/cert/aif-c01/build.js   # → 30 topics | motion 30 | practice 57 | Mock A 13/16/18/9/9 | Mock B 13/16/18/9/9

@@ -53,8 +53,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif; text-wrap:balan
 .top{border-bottom:1px solid var(--line); background:var(--surface)}
 .top-in{max-width:1180px; margin:0 auto; padding:64px 28px 46px}
 .masthead{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:52px; align-items:start}
-.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--muted); margin:0}
+.eyebrow{font-size:.86rem; color:var(--muted); margin:0}
 h1{font-size:clamp(2.6rem,7vw,4.2rem); line-height:1.0; margin:14px 0 0; font-weight:800}
 .deck{max-width:56ch; color:var(--ink-2); font-size:1.08rem; margin:20px 0 0}
 .deck b{color:var(--ink); font-weight:600}
@@ -64,28 +63,28 @@ h1{font-size:clamp(2.6rem,7vw,4.2rem); line-height:1.0; margin:14px 0 0; font-we
 .howto li::before,.steps li::before{content:counter(h); position:absolute; left:0; top:0;
   font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:700; color:var(--signal)}
 .howto li b,.steps li b{color:var(--ink); font-weight:600}
-.lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 10px}
+.lbl{font-size:.86rem; color:var(--muted); font-weight:600; margin:0 0 10px}
 .controls{display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin:30px 0 0}
 .btn{font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600; letter-spacing:.02em;
   padding:11px 18px; border-radius:999px; border:1px solid var(--line); background:transparent;
-  color:var(--ink); cursor:pointer; transition:.12s ease}
+  color:var(--ink); cursor:pointer; transition:border-color .12s ease}
 .btn:hover{border-color:var(--ink-2)}
+
+.cert{margin:22px 0 0; font-size:.98rem; color:var(--ink-2)}
+.cert a{color:var(--memory); font-weight:600}
 .meter{font-family:"IBM Plex Mono",monospace; font-size:.82rem; color:var(--muted)}
 
 .shell{max-width:1180px; margin:0 auto; padding:52px 28px 40px}
-.sect{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--muted); margin:0 0 18px}
+.sect{font-family:var(--display, inherit); font-size:1.05rem; font-weight:700; color:var(--ink); margin:0 0 16px}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:22px}
 .mod{background:var(--surface); border:1px solid var(--line); border-radius:16px;
   padding:28px 28px 24px; box-shadow:var(--shadow); text-decoration:none; color:inherit;
-  display:flex; flex-direction:column; gap:14px; transition:transform .14s ease, border-color .14s ease}
-a.mod:hover{transform:translateY(-2px); border-color:var(--ink-2)}
+  display:flex; flex-direction:column; gap:14px; transition:border-color .14s ease}
+a.mod:hover{border-color:var(--ink-2)}
 .mod-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .mod-n{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em;
   color:var(--ink); font-weight:700}
-.pill{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.12em;
-  text-transform:uppercase; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+.pill{font-family:"IBM Plex Mono",monospace; font-size:.72rem; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
 .pill.live{color:var(--memory); border-color:var(--memory)}
 .pill.soon{color:var(--muted)}
 .mod h2{font-size:1.55rem; line-height:1.12}
@@ -129,8 +128,7 @@ a.mod:hover{transform:translateY(-2px); border-color:var(--ink-2)}
   display:grid; grid-template-columns:minmax(0,1fr) auto; gap:26px; align-items:center}
 .here .lbl{color:var(--memory)}
 .here h2{font-size:1.7rem; line-height:1.12; margin:6px 0 0}
-.here .sub{font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.06em;
-  color:var(--muted); margin:8px 0 0; text-transform:uppercase}
+.here .sub{font-size:.88rem; color:var(--muted); margin:8px 0 0}
 .here p.why{margin:12px 0 0; color:var(--ink-2); font-size:.97rem; max-width:62ch}
 .here .cta{display:inline-block; margin:18px 0 0; font-family:"IBM Plex Mono",monospace;
   font-size:.82rem; font-weight:600; padding:11px 20px; border-radius:999px;
@@ -139,8 +137,7 @@ a.mod:hover{transform:translateY(-2px); border-color:var(--ink-2)}
 .ring{display:flex; flex-direction:column; align-items:center; gap:8px}
 .ring svg{display:block}
 .ring b{font-family:"IBM Plex Mono",monospace; font-size:1.5rem; color:var(--memory)}
-.ring span{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--muted)}
+.ring span{font-size:.8rem; color:var(--muted)}
 .done-all{border-color:var(--signal)}
 .done-all .lbl,.done-all .ring b{color:var(--signal)}
 .done-all .cta{background:var(--signal)}
@@ -154,7 +151,7 @@ ol.path li::after{content:""; position:absolute; left:11px; top:32px; bottom:-2p
 ol.path li:last-child::after{display:none}
 .stop{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px; align-items:center;
   padding:11px 14px; border-radius:10px; text-decoration:none; color:inherit;
-  border:1px solid transparent; transition:.12s ease}
+  border:1px solid transparent; transition:border-color .12s ease, background-color .12s ease}
 a.stop:hover{border-color:var(--line); background:var(--surface)}
 .mark{width:15px; height:15px; border-radius:50%; border:1.5px solid var(--line);
   background:var(--ground); flex:none}
@@ -167,7 +164,7 @@ a.stop:hover{border-color:var(--line); background:var(--surface)}
 .stop-t{min-width:0}
 .stop-t b{font-weight:600; font-size:.98rem}
 .stop-t i{font-style:normal; color:var(--muted); font-family:"IBM Plex Mono",monospace;
-  font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; margin-left:9px}
+  font-size:.72rem; margin-left:9px}
 .stop-t span{display:block; color:var(--ink-2); font-size:.87rem; margin-top:2px}
 .stop-n{font-family:"IBM Plex Mono",monospace; font-size:.76rem; color:var(--muted);
   white-space:nowrap; text-align:right}
@@ -238,6 +235,7 @@ a.src:hover{text-decoration-color:var(--memory)}
         <button class="btn" type="button" id="theme">Dark / light</button>
         <span class="meter" id="meter">&nbsp;</span>
       </div>
+      <p class="cert">Studying for the AWS AI Practitioner exam? <a href="/aws-ai-practitioner">Start the 14-day plan</a> or <a href="/aws-ai-practitioner-podcast">listen to the podcast</a>.</p>
     </div>
     <div id="here-slot"></div>
   </div>
@@ -310,7 +308,7 @@ a.src:hover{text-decoration-color:var(--memory)}
   <p class="sect">All modules</p>
   <div class="grid">
     <a class="mod" href="01-linear-algebra.html" style="--mc:var(--m01)">
-      <div class="mod-top"><span class="mod-n">MODULE 01</span><span class="pill live">Live</span>
+      <div class="mod-top"><span class="mod-n">Module 01</span><span class="pill live">Live</span>
         <span class="pill">ML foundations</span></div>
       <h2>Linear Algebra, Slowly</h2>
       <p>Scalars to <b>SVD and PCA</b>, then the linear algebra a served model runs on: KV cache arithmetic, quantization, LoRA, RoPE.</p>
@@ -320,7 +318,7 @@ a.src:hover{text-decoration-color:var(--memory)}
       <span class="go">Open module &rarr;</span>
     </a>
     <a class="mod" href="blind75nightlyreview.html" style="--mc:var(--m02)">
-      <div class="mod-top"><span class="mod-n">MODULE 02</span><span class="pill live">Live</span>
+      <div class="mod-top"><span class="mod-n">Module 02</span><span class="pill live">Live</span>
         <span class="pill">Coding &middot; Python</span></div>
       <h2>Blind 75 in 18 Moves</h2>
       <p>Seventy-five problems, eighteen ideas: spot <b>what moves through the data</b> and <b>what gets remembered</b>.</p>
@@ -330,7 +328,7 @@ a.src:hover{text-decoration-color:var(--memory)}
       <span class="go">Open module &rarr;</span>
     </a>
     <a class="mod" href="03-machine-learning.html" style="--mc:var(--m03)">
-      <div class="mod-top"><span class="mod-n">MODULE 03</span><span class="pill live">Live</span>
+      <div class="mod-top"><span class="mod-n">Module 03</span><span class="pill live">Live</span>
         <span class="pill">ML foundations</span></div>
       <h2>Machine Learning, Model by Model</h2>
       <p>Linear regression to gradient boosting, clustering and neural nets, and the production failures. <b>Every card ends in a decision.</b></p>
@@ -340,7 +338,7 @@ a.src:hover{text-decoration-color:var(--memory)}
       <span class="go">Open module &rarr;</span>
     </a>
     <a class="mod" href="04-llms.html" style="--mc:var(--m04)">
-      <div class="mod-top"><span class="mod-n">MODULE 04</span><span class="pill live">Live</span>
+      <div class="mod-top"><span class="mod-n">Module 04</span><span class="pill live">Live</span>
         <span class="pill">LLM engineering</span></div>
       <h2>LLMs, End to End</h2>
       <p>Tokens to attention, fine-tuning, RAG, agents, <b>evaluation</b> and serving, with the follow-up question on every card.</p>
@@ -349,6 +347,34 @@ a.src:hover{text-decoration-color:var(--memory)}
       <div class="bar"><i id="b-llm"></i></div>
       <span class="go">Open module &rarr;</span>
     </a>
+    <a class="mod" href="05-statistics.html" style="--mc:var(--m05)">
+      <div class="mod-top"><span class="mod-n">Module 05</span><span class="pill live">Live</span>
+        <span class="pill">ML foundations</span></div>
+      <h2>Statistics &amp; Probability</h2>
+      <p>Distributions and Bayes through A/B tests and LLM evaluation: not the p-value, but <b>the question after it</b>.</p>
+      <ul class="facts"><li>40 topics</li><li>4 tiers</li><li>120 drill questions</li><li>44 prompts</li></ul>
+      <div class="prog"><span>Marked solid</span><b id="p-stats">0 / 40</b></div>
+      <div class="bar"><i id="b-stats"></i></div>
+      <span class="go">Open module &rarr;</span>
+    </a>
+    <a class="mod" href="06-system-design.html" style="--mc:var(--m06)">
+      <div class="mod-top"><span class="mod-n">Module 06</span><span class="pill live">Live</span>
+        <span class="pill">System design</span></div>
+      <h2>ML &amp; GenAI System Design</h2>
+      <p>Twelve building blocks, then ten designs worked end to end, scored on <b>which constraint binds, in numbers</b>.</p>
+      <ul class="facts"><li>22 designs</li><li>4 tiers</li><li>66 drill questions</li><li>26 prompts</li></ul>
+      <div class="prog"><span>Marked solid</span><b id="p-sd">0 / 22</b></div>
+      <div class="bar"><i id="b-sd"></i></div>
+      <span class="go">Open module &rarr;</span>
+    </a>
+    <a class="mod" href="/aws-ai-practitioner">
+      <div class="mod-top"><span class="mod-n">Cert prep</span><span class="pill live">Live</span>
+        <span class="pill">AWS AIF-C01</span></div>
+      <h2>AWS AI Practitioner in 14 Days</h2>
+      <p>A day-by-day plan, thirty topics and two timed 65-question mocks in the exam&rsquo;s own domain weights, plus reels and a podcast, built around <b>matching a business problem to the right AWS service</b>.</p>
+      <ul class="facts"><li>30 topics</li><li>187 questions</li><li>2 mock exams</li><li>Reels and a podcast</li></ul>
+      <span class="go">Open the plan &rarr;</span>
+    </a>
   </div>
 </div>
 
@@ -356,23 +382,7 @@ a.src:hover{text-decoration-color:var(--memory)}
   <p class="sect">Being built</p>
   <div class="grid">
     <div class="mod placeholder">
-      <div class="mod-top"><span class="mod-n">MODULE 05</span><span class="pill soon">Next up</span>
-        <span class="pill">ML foundations</span></div>
-      <h2>Statistics &amp; Probability</h2>
-      <p>Distributions, estimation, hypothesis testing, Bayesian reasoning, and the sampling
-        traps that make an offline metric lie to you.</p>
-      <span class="go">Not yet</span>
-    </div>
-    <div class="mod placeholder">
-      <div class="mod-top"><span class="mod-n">MODULE 06</span><span class="pill soon">Planned</span>
-        <span class="pill">System design</span></div>
-      <h2>ML &amp; GenAI System Design</h2>
-      <p>The recurring design prompts, worked end to end: a RAG system over ten million documents,
-        a support agent, an inference server, a fraud model.</p>
-      <span class="go">Not yet</span>
-    </div>
-    <div class="mod placeholder">
-      <div class="mod-top"><span class="mod-n">MODULE 07</span><span class="pill soon">Planned</span>
+      <div class="mod-top"><span class="mod-n">Module 07</span><span class="pill soon">Next up</span>
         <span class="pill">Infrastructure</span></div>
       <h2>Data &amp; Serving Infrastructure</h2>
       <p>Docker, Kubernetes, the pipeline that feeds a model, and the parts of a backend an AI
@@ -407,9 +417,9 @@ a.src:hover{text-decoration-color:var(--memory)}
 </footer>
 
 <script>
-var MODULES = [{"id": "la", "n": "01", "key": "gp-la-status-v2", "total": 38, "title": "Linear Algebra, Slowly", "href": "01-linear-algebra.html"}, {"id": "b75", "n": "02", "key": "b75-status-v1", "total": 18, "title": "Blind 75 in 18 Moves", "href": "blind75nightlyreview.html"}, {"id": "ml", "n": "03", "key": "gp-ml-status-v1", "total": 48, "title": "Machine Learning, Model by Model", "href": "03-machine-learning.html"}, {"id": "llm", "n": "04", "key": "gp-llm-status-v1", "total": 51, "title": "LLMs, End to End", "href": "04-llms.html"}];
-var PATH = [{"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Foundation", "why": "The objects and the four moves. Nothing else stands up without these.", "ids": ["scalars-vectors-matrices", "vector-addition-scaling", "dot-product", "vector-norms", "cosine-similarity", "matrix-multiplication", "special-matrices", "linear-systems", "gaussian-elimination", "determinants", "matrix-inverse"], "anchor": "tier-foundation"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Foundation", "why": "What learning actually is &mdash; the loss, the fit, and the honest measurement.", "ids": ["supervised-unsupervised", "the-loss-function", "gradient-descent", "bias-variance", "overfitting", "regularisation", "splits-leakage", "cross-validation", "confusion-matrix", "precision-recall", "roc-pr-auc"], "anchor": "tier-foundation"}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Core", "why": "Span, rank and the null space. This is where the geometry starts paying.", "ids": ["vector-spaces", "span", "linear-independence", "basis-dimension", "rank", "null-space", "linear-transformations", "orthogonality-projections", "least-squares", "trace-frobenius", "covariance-gram", "pseudo-inverse"], "anchor": "tier-core"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Core", "why": "The model zoo, linear through gradient boosting and clustering.", "ids": ["linear-regression", "logistic-regression", "decision-trees", "bagging-random-forest", "boosting", "gbdt-libraries", "tabular-vs-deep", "svm", "knn", "naive-bayes", "kmeans", "dbscan-hierarchical", "feature-engineering"], "anchor": "tier-core"}, {"m": "b75", "n": "02", "mod": "Blind 75 in 18 Moves", "key": "b75-status-v1", "href": "blind75nightlyreview.html", "tier": "Patterns", "why": "Eighteen coding patterns. Runs alongside the rest &mdash; do one a night.", "ids": ["arrays-hashing", "two-pointers", "stack", "binary-search", "sliding-window", "linked-list", "trees", "tries", "heap", "backtracking", "graphs", "dp-1d", "intervals", "greedy", "advanced-graphs", "dp-2d", "bit-manipulation", "math-geometry"], "anchor": ""}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Advanced", "why": "Eigenvectors, SVD and PCA. Half the interview questions live here.", "ids": ["eigenvalues-eigenvectors", "diagonalization", "svd", "pca", "quadratic-forms", "decompositions", "matrix-calculus", "condition-number", "complexity-flops"], "anchor": "tier-advanced"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Advanced", "why": "Calibration, imbalance, and a neural network built from the perceptron up.", "ids": ["class-imbalance", "calibration", "hyperparameter-tuning", "ensembling-stacking", "perceptron-mlp", "backpropagation", "activations", "optimisers", "init-schedules", "normalisation", "dropout-early-stopping", "convolutions", "rnn-lstm", "pca-tsne-umap"], "anchor": "tier-advanced"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Foundation", "why": "How a language model works at all: tokens, probabilities, sampling.", "ids": ["tokenization", "token-economics", "embeddings", "next-token", "sampling", "base-vs-instruct", "context-window", "prompting", "when-not-llm"], "anchor": "tier-foundation"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Core", "why": "Inside the transformer. Attention, masking, RoPE, the KV cache.", "ids": ["self-attention", "scaling-sqrt-dk", "multi-head", "causal-mask", "positional-encoding", "residual-norm", "feed-forward", "architectures", "quadratic-attention", "kv-cache", "gqa-mqa", "flash-attention"], "anchor": "tier-core"}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "In Production", "why": "The linear algebra that only shows up in a served model.", "ids": ["broadcasting", "attention-math", "kv-cache", "lora", "quantization", "rope"], "anchor": "tier-production"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Advanced", "why": "Training it, and bending it to your task without retraining it.", "ids": ["training-stages", "rlhf", "dpo", "finetune-vs-rag", "lora", "quantization", "quant-formats", "distillation", "moe", "long-context", "scaling-laws", "forgetting"], "anchor": "tier-advanced"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "In Production", "why": "Drift, skew, late labels, A/B tests that lie for four days.", "ids": ["training-serving-skew", "drift", "monitoring-without-labels", "feature-stores", "offline-vs-online", "ab-testing", "time-series-validation", "recommenders", "explainability", "ml-system-design"], "anchor": "tier-production"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "In Production", "why": "The AI engineer stack. If you only have one evening, spend it here.", "ids": ["rag-pipeline", "chunking", "vector-db", "hybrid-search", "reranking", "query-transformation", "embedding-migration", "function-calling", "agents", "agent-memory", "multi-agent-mcp", "evals", "observability", "guardrails", "hallucination", "caching", "serving", "prefill-decode"], "anchor": "tier-production"}];
-var TOTAL = 155;
+var MODULES = [{"id": "la", "n": "01", "key": "gp-la-status-v2", "total": 38, "title": "Linear Algebra, Slowly", "href": "01-linear-algebra.html"}, {"id": "b75", "n": "02", "key": "b75-status-v1", "total": 18, "title": "Blind 75 in 18 Moves", "href": "blind75nightlyreview.html"}, {"id": "ml", "n": "03", "key": "gp-ml-status-v1", "total": 48, "title": "Machine Learning, Model by Model", "href": "03-machine-learning.html"}, {"id": "llm", "n": "04", "key": "gp-llm-status-v1", "total": 51, "title": "LLMs, End to End", "href": "04-llms.html"}, {"id": "stats", "n": "05", "key": "gp-stats-status-v1", "total": 40, "title": "Statistics &amp; Probability", "href": "05-statistics.html"}, {"id": "sd", "n": "06", "key": "gp-sysdesign-status-v1", "total": 22, "title": "ML &amp; GenAI System Design", "href": "06-system-design.html"}];
+var PATH = [{"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Foundation", "why": "The objects and the four moves. Nothing else stands up without these.", "ids": ["scalars-vectors-matrices", "vector-addition-scaling", "dot-product", "vector-norms", "cosine-similarity", "matrix-multiplication", "special-matrices", "linear-systems", "gaussian-elimination", "determinants", "matrix-inverse"], "anchor": "tier-foundation"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Foundation", "why": "What learning actually is &mdash; the loss, the fit, and the honest measurement.", "ids": ["supervised-unsupervised", "the-loss-function", "gradient-descent", "bias-variance", "overfitting", "regularisation", "splits-leakage", "cross-validation", "confusion-matrix", "precision-recall", "roc-pr-auc"], "anchor": "tier-foundation"}, {"m": "stats", "n": "05", "mod": "Statistics &amp; Probability", "key": "gp-stats-status-v1", "href": "05-statistics.html", "tier": "Foundation", "why": "Probability, and the four ways it misleads you. Read it before you trust any number below.", "ids": ["bayes-base-rate", "clt-skew", "independence", "count-distributions", "regression-to-mean", "correlation-causation", "expected-value", "long-tails", "sampling-bias", "simulation"], "anchor": "tier-foundation"}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Core", "why": "Span, rank and the null space. This is where the geometry starts paying.", "ids": ["vector-spaces", "span", "linear-independence", "basis-dimension", "rank", "null-space", "linear-transformations", "orthogonality-projections", "least-squares", "trace-frobenius", "covariance-gram", "pseudo-inverse"], "anchor": "tier-core"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Core", "why": "The model zoo, linear through gradient boosting and clustering.", "ids": ["linear-regression", "logistic-regression", "decision-trees", "bagging-random-forest", "boosting", "gbdt-libraries", "tabular-vs-deep", "svm", "knn", "naive-bayes", "kmeans", "dbscan-hierarchical", "feature-engineering"], "anchor": "tier-core"}, {"m": "stats", "n": "05", "mod": "Statistics &amp; Probability", "key": "gp-stats-status-v1", "href": "05-statistics.html", "tier": "Core", "why": "Inference as a set of decisions. The block asked in every loop.", "ids": ["p-value", "confidence-intervals", "power-mde", "peeking", "sequential-testing", "multiple-comparisons", "which-test", "bootstrap", "winners-curse", "simpsons-paradox", "practical-significance"], "anchor": "tier-core"}, {"m": "b75", "n": "02", "mod": "Blind 75 in 18 Moves", "key": "b75-status-v1", "href": "blind75nightlyreview.html", "tier": "Patterns", "why": "Eighteen coding patterns. Runs alongside the rest &mdash; do one a night.", "ids": ["arrays-hashing", "two-pointers", "stack", "binary-search", "sliding-window", "linked-list", "trees", "tries", "heap", "backtracking", "graphs", "dp-1d", "intervals", "greedy", "advanced-graphs", "dp-2d", "bit-manipulation", "math-geometry"], "anchor": ""}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "Advanced", "why": "Eigenvectors, SVD and PCA. Half the interview questions live here.", "ids": ["eigenvalues-eigenvectors", "diagonalization", "svd", "pca", "quadratic-forms", "decompositions", "matrix-calculus", "condition-number", "complexity-flops"], "anchor": "tier-advanced"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "Advanced", "why": "Calibration, imbalance, and a neural network built from the perceptron up.", "ids": ["class-imbalance", "calibration", "hyperparameter-tuning", "ensembling-stacking", "perceptron-mlp", "backpropagation", "activations", "optimisers", "init-schedules", "normalisation", "dropout-early-stopping", "convolutions", "rnn-lstm", "pca-tsne-umap"], "anchor": "tier-advanced"}, {"m": "stats", "n": "05", "mod": "Statistics &amp; Probability", "key": "gp-stats-status-v1", "href": "05-statistics.html", "tier": "Advanced", "why": "Bayes, causality, and knowing how sure you are rather than just what you predict.", "ids": ["bayesian-inference", "bayesian-ab", "confounding-dags", "regression-diagnostics", "roc-pr-calibration", "fairness-metrics", "quasi-experiments", "leakage-statistics", "model-uncertainty"], "anchor": "tier-advanced"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Foundation", "why": "How a language model works at all: tokens, probabilities, sampling.", "ids": ["tokenization", "token-economics", "embeddings", "next-token", "sampling", "base-vs-instruct", "context-window", "prompting", "when-not-llm"], "anchor": "tier-foundation"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Core", "why": "Inside the transformer. Attention, masking, RoPE, the KV cache.", "ids": ["self-attention", "scaling-sqrt-dk", "multi-head", "causal-mask", "positional-encoding", "residual-norm", "feed-forward", "architectures", "quadratic-attention", "kv-cache", "gqa-mqa", "flash-attention"], "anchor": "tier-core"}, {"m": "la", "n": "01", "mod": "Linear Algebra, Slowly", "key": "gp-la-status-v2", "href": "01-linear-algebra.html", "tier": "In Production", "why": "The linear algebra that only shows up in a served model.", "ids": ["broadcasting", "attention-math", "kv-cache", "lora", "quantization", "rope"], "anchor": "tier-production"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "Advanced", "why": "Training it, and bending it to your task without retraining it.", "ids": ["training-stages", "rlhf", "dpo", "finetune-vs-rag", "lora", "quantization", "quant-formats", "distillation", "moe", "long-context", "scaling-laws", "forgetting"], "anchor": "tier-advanced"}, {"m": "ml", "n": "03", "mod": "Machine Learning, Model by Model", "key": "gp-ml-status-v1", "href": "03-machine-learning.html", "tier": "In Production", "why": "Drift, skew, late labels, A/B tests that lie for four days.", "ids": ["training-serving-skew", "drift", "monitoring-without-labels", "feature-stores", "offline-vs-online", "ab-testing", "time-series-validation", "recommenders", "explainability", "ml-system-design"], "anchor": "tier-production"}, {"m": "llm", "n": "04", "mod": "LLMs, End to End", "key": "gp-llm-status-v1", "href": "04-llms.html", "tier": "In Production", "why": "The AI engineer stack. If you only have one evening, spend it here.", "ids": ["rag-pipeline", "chunking", "vector-db", "hybrid-search", "reranking", "query-transformation", "embedding-migration", "function-calling", "agents", "agent-memory", "multi-agent-mcp", "evals", "observability", "guardrails", "hallucination", "caching", "serving", "prefill-decode"], "anchor": "tier-production"}, {"m": "stats", "n": "05", "mod": "Statistics &amp; Probability", "key": "gp-stats-status-v1", "href": "05-statistics.html", "tier": "In Production", "why": "Experiments, and putting an honest number on something that talks back.", "ids": ["srm", "cuped", "randomisation-unit", "interference", "novelty-effects", "oec-guardrails", "eval-set-size", "llm-judge-agreement", "prompt-variants", "paired-comparisons"], "anchor": "tier-production"}, {"m": "sd", "n": "06", "mod": "ML &amp; GenAI System Design", "key": "gp-sysdesign-status-v1", "href": "06-system-design.html", "tier": "Foundation", "why": "The method: turn a vague prompt into numbers before you draw a single box.", "ids": ["requirements", "back-of-envelope", "latency-budget", "cost-model", "degradation"], "anchor": "tier-foundation"}, {"m": "sd", "n": "06", "mod": "ML &amp; GenAI System Design", "key": "gp-sysdesign-status-v1", "href": "06-system-design.html", "tier": "Core", "why": "The components every design reuses, and the binding constraint inside each.", "ids": ["retrieval-stack", "serving-stack", "caching-layers", "eval-harness", "guardrails", "observability", "offline-online-loop"], "anchor": "tier-core"}, {"m": "sd", "n": "06", "mod": "ML &amp; GenAI System Design", "key": "gp-sysdesign-status-v1", "href": "06-system-design.html", "tier": "Advanced", "why": "Five designs worked end to end. Cover the estimate and do the arithmetic yourself.", "ids": ["rag-10m", "inference-serving-70b", "support-agent", "semantic-search", "coding-assistant-context"], "anchor": "tier-advanced"}, {"m": "sd", "n": "06", "mod": "ML &amp; GenAI System Design", "key": "gp-sysdesign-status-v1", "href": "06-system-design.html", "tier": "In Production", "why": "Five more, where latency, cost and blast radius decide and the model is the easy part.", "ids": ["fraud-realtime", "home-feed-recsys", "genai-eval-harness", "content-moderation", "genai-gateway"], "anchor": "tier-production"}];
+var TOTAL = 217;
 (function(){
   var TKEY='gradient_path_theme';
   try{var st=localStorage.getItem(TKEY); if(st) document.documentElement.setAttribute('data-theme',st);}catch(e){}

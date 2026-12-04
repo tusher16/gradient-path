@@ -65,6 +65,6 @@ The repo is **public**. Before a new or changed file under `docs/` — or any Ma
 ## Content Editing Boundary
 
 - **Do not hand-edit** `01-linear-algebra.html`, `03-machine-learning.html`, `04-llms.html`, `05-statistics.html`, or `06-system-design.html`. These are generator output. Edit the source Python files in `generator/content/` and rebuild. **Fact** — `generator/gpkit/README.md`.
-- `index.html` is hand-edited. It is the hub and is rebuilt by `build_index.py` from module metadata, but the template in `generator/templates/index-base.html` is the source of truth for structure.
+- `index.html` is generated: never hand-edit it. Edit `generator/templates/index-base.html`, which holds the whole hub page (cards, copy, CSS), then run `build_index.py`, which only refreshes the module list, path and card total from the built modules (TASKS.md #27, 2026-12-04).
 - `blind75nightlyreview.html` (Module 02) **is hand-edited** — it is not generator output, so edit the HTML directly and do not attempt to rebuild it through the pipeline. Resolved 2026-09-21 (was Unknown; TASKS.md #2). Evidence and marker counts: `ARCHITECTURE.md` → Open Architecture Questions #3.
   - It re-uses the palette by **copy**, not by import: its `:root` block duplicates the tokens in `index.html`. A token change in `DESIGN.md` must be applied to this file by hand or the two pages drift.
