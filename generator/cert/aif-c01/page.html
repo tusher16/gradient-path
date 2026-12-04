@@ -62,6 +62,8 @@ button{font:inherit; color:inherit; cursor:pointer}
 .jump{display:flex; gap:16px; margin-left:auto; font-size:.88rem; white-space:nowrap}
 .jump a{text-decoration:none; color:var(--ink-2)}
 .jump a:hover{color:var(--ink)}
+.modes{margin:6px 0 0; font-size:.95rem; color:var(--ink-2)}
+.modes a{color:var(--memory); font-weight:600}
 .tog{font-family:var(--mono); font-size:.76rem; border:1px solid var(--line); background:transparent;
   border-radius:999px; padding:5px 12px; transition:border-color .14s ease}
 .tog:hover{border-color:var(--ink-2)}
@@ -263,7 +265,8 @@ footer p{max-width:78ch; margin:0 0 10px}
   .mocks{grid-template-columns:minmax(0,1fr)}
   /* the sections stay reachable on small screens: a scrollable second row */
   .bar-in{flex-wrap:wrap}
-  .jump{order:3; flex-basis:100%; margin-left:0; overflow-x:auto; padding:2px 0 2px; gap:18px}
+  .jump{order:3; flex-basis:100%; margin-left:0; overflow-x:auto; padding:2px 28px 2px 0; gap:18px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
   .home{margin-right:auto}
 }
 @media (max-width:640px){
@@ -345,6 +348,7 @@ footer p{max-width:78ch; margin:0 0 10px}
   <div class="lead">
     <div class="title">
       <h1>AWS AI Practitioner in 14 days</h1>
+      <p class="modes">Study your way: <a href="/aws-ai-practitioner-podcast">listen to the podcast</a>, <a href="/aws-ai-practitioner-reels">watch the reels</a>, or <a href="/aws-ai-practitioner-services">browse the service map</a>.</p>
       <p class="facts">AIF-C01 &middot; <b class="num">65</b> questions (<span class="num">50</span> scored) &middot; <b class="num">90</b> min &middot; pass <b class="num">700</b>/1000 &middot; guide v1.2</p>
     </div>
     <div class="stage">
@@ -450,7 +454,7 @@ footer p{max-width:78ch; margin:0 0 10px}
     <span class="clock" id="clock" role="timer" aria-label="Time left">90:00</span>
     <span class="sp"></span>
     <button class="btn" type="button" id="flag">Flag</button>
-    <button class="btn go" type="button" id="submit">Submit</button>
+    <button class="btn go" type="button" id="submit">Submit and score</button>
     <button class="btn" type="button" id="leave">Leave (timer runs)</button>
   </div></div>
   <div class="exam-body"><div class="in" id="examin"></div></div>
