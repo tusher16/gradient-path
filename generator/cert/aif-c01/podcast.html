@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS AI Practitioner Podcast &mdash; Gradient Path</title>
+<meta name="description" content="The AWS Certified AI Practitioner exam (AIF-C01) as one podcast: for each of the thirty topics, the concept, a worked example, then the practice questions with answers. One player, every part jumpable, lock-screen controls. Free, no signup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23C11E5C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230C7A70%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23131C1A%22%2F%3E%3Cpath%20d%3D%22M8%2025C8%2015%2024%2017%2024%207%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/*__TOKENS__*/
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--body); line-height:1.5}
+a{color:var(--memory)}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:2px solid var(--memory); outline-offset:2px}
+.top{position:sticky; top:0; z-index:5; background:var(--surface); border-bottom:1px solid var(--line)}
+.top .in{max-width:760px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px}
+.brand{font-family:var(--display); font-weight:700; font-size:1.05rem; text-decoration:none; color:var(--ink); margin-right:auto}
+.brand span{color:var(--muted); font-weight:500}
+.pill{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; font-family:var(--mono); font-size:.76rem; min-height:34px}
+.pill[aria-pressed="true"]{border-color:var(--memory); color:var(--memory)}
+main{max-width:760px; margin:0 auto; padding:16px 16px 48px}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(1.7rem,6vw,2.4rem); line-height:1.05; margin:10px 0 8px; letter-spacing:-.01em}
+.lede{color:var(--ink-2); margin:0 0 18px; max-width:62ch}
+
+/* the player: one surface, big targets for gloves and a bouncing handlebar */
+.player{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:16px}
+.where{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:.74rem; color:var(--meta); text-transform:uppercase; letter-spacing:.05em}
+.ptitle{font-family:var(--display); font-weight:700; font-size:1.35rem; line-height:1.2; margin:8px 0 4px}
+.part{display:flex; align-items:center; gap:8px; margin:0 0 12px; font-weight:600; color:var(--ink-2)}
+.part .dot{width:9px; height:9px; border-radius:50%; background:var(--line)}
+.part[data-k="concept"] .dot{background:var(--memory)}
+.part[data-k="example"] .dot{background:var(--ink-2)}
+.part[data-k="q"] .dot{background:var(--signal)}
+.part .gap{font-family:var(--mono); font-size:.74rem; color:var(--signal); font-weight:600}
+.say{margin:0 0 14px; color:var(--ink-2); font-size:.95rem; min-height:3em; max-height:9.2em; overflow:auto}
+.bar{height:6px; background:var(--sunk); border-radius:99px; overflow:hidden; margin-bottom:6px}
+.bar i{display:block; height:100%; width:0; background:var(--memory)}
+.count{font-family:var(--mono); font-size:.72rem; color:var(--meta); margin-bottom:14px}
+.ctl{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; align-items:center}
+.ctl button{min-height:56px; border-radius:12px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; gap:2px; padding:6px 2px}
+.ctl button small{font-family:var(--mono); font-size:.64rem; color:var(--meta)}
+.ctl svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ctl .play{min-height:68px; background:var(--memory); border-color:var(--memory); color:var(--surface)}
+.ctl .play svg{width:30px; height:30px; fill:currentColor; stroke:none}
+.ctl .play small{color:var(--surface); opacity:.85}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center}
+.opts .note{font-size:.78rem; color:var(--meta); flex-basis:100%}
+
+/* chapters */
+.dom{margin:28px 0 8px; font-family:var(--display); font-weight:700; font-size:1.05rem}
+.dom small{font-family:var(--mono); font-weight:400; font-size:.72rem; color:var(--meta); margin-left:6px}
+details.ch{border-top:1px solid var(--line)}
+details.ch summary{list-style:none; display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:10px; align-items:center; padding:12px 2px; cursor:pointer}
+details.ch summary::-webkit-details-marker{display:none}
+.num{font-family:var(--mono); font-size:.76rem; color:var(--meta)}
+.ct{font-weight:600; line-height:1.3}
+.cm{font-family:var(--mono); font-size:.7rem; color:var(--meta); white-space:nowrap}
+details.ch.now .ct{color:var(--memory)}
+details.ch.done .num::after{content:" ✓"; color:var(--memory)}
+.parts{list-style:none; margin:0 0 12px; padding:0 0 0 40px}
+.parts button{width:100%; text-align:left; border:0; background:none; padding:9px 8px; border-radius:8px; display:grid; grid-template-columns:62px minmax(0,1fr); gap:8px; align-items:baseline; font-size:.92rem; min-height:40px}
+.parts button:hover{background:var(--sunk)}
+.parts button.now{background:var(--memory-soft)}
+.parts .k{font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--meta)}
+.parts .t{color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.parts .mock .k{color:var(--signal)}
+.hide-mocks .mock{display:none}
+footer{max-width:760px; margin:0 auto; padding:0 16px 40px; font-size:.82rem; color:var(--meta)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/aws-ai-practitioner">AIF-C01 <span>/ Podcast</span></a>
+  <button class="pill" id="theme" type="button">Theme</button>
+</div></header>
+<main>
+  <h1>The exam as one podcast</h1>
+  <p class="lede">For each of the 30 topics: the concept, a worked example, then its questions with answers. Every question pauses before the answer so you can answer it in your head. Headphone and lock-screen buttons skip between parts, and it remembers where you stopped.</p>
+
+  <section class="player" aria-label="Player">
+    <div class="where"><span id="w-dom">Domain 1</span><span id="w-n">Topic 1 of 30</span></div>
+    <p class="ptitle" id="p-title">&nbsp;</p>
+    <p class="part" id="p-part" data-k="concept"><span class="dot"></span><span id="p-label">Concept</span><span class="gap" id="p-gap" hidden>Think: answer coming</span></p>
+    <p class="say" id="p-say"></p>
+    <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+    <div class="count" id="p-count"></div>
+    <div class="ctl">
+      <button type="button" id="b-prevch" aria-label="Previous topic"><svg viewBox="0 0 24 24"><path d="M19 6v12M15 6l-8 6 8 6"/><path d="M5 6v12"/></svg><small>Topic</small></button>
+      <button type="button" id="b-prev" aria-label="Previous part"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><small>Part</small></button>
+      <button type="button" id="b-play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" id="i-play"><path d="M8 5v14l11-7z"/></svg><small id="l-play">Play</small></button>
+      <button type="button" id="b-next" aria-label="Next part"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><small>Part</small></button>
+      <button type="button" id="b-nextch" aria-label="Next topic"><svg viewBox="0 0 24 24"><path d="M5 6v12M9 6l8 6-8 6"/><path d="M19 6v12"/></svg><small>Topic</small></button>
+    </div>
+    <div class="opts">
+      <button class="pill" type="button" id="o-back">&minus;10 s</button>
+      <button class="pill" type="button" id="o-speed">1&times;</button>
+      <button class="pill" type="button" id="o-mocks" aria-pressed="false">Mock questions: off</button>
+      <span class="note" id="o-note">Off keeps the mock exams unseen. Turn on after you have taken both mocks, to hear all 187 questions.</span>
+    </div>
+  </section>
+
+  <div id="chapters"></div>
+</main>
+<footer><p>Narration is Kokoro-82M (voice af_heart), read from the same text as the <a href="/aws-ai-practitioner-reels">topic reels</a> and <a href="/aws-ai-practitioner-question-reels">question reels</a>. Progress stays in this browser only.</p></footer>
+<audio id="au" preload="auto"></audio>
+<script>
+const DATA = /*__DATA__*/null;
+const SILENCE = '/audio/silence-4s.mp3';
+const $ = (id) => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem('aifpod-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('aifpod-' + k, JSON.stringify(v)); } catch (e) {} } };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// theme
+const theme = store.get('theme', null);
+if (theme) document.documentElement.dataset.theme = theme;
+$('theme').onclick = () => { const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme); };
+
+// A "part" is one jump target: concept, example, or one question. The lead-in to a topic's
+// questions rides at the front of the first question. null clips in a question are the think gap,
+// played as a real silent file so a locked phone keeps the queue moving.
+let mocks = store.get('mocks', false);
+let parts = [];
+function buildParts() {
+  parts = [];
+  DATA.chapters.forEach((c, ci) => {
+    parts.push({ ci, k: 'concept', label: 'Concept', say: c.hook, clips: c.concept.filter(Boolean) });
+    parts.push({ ci, k: 'example', label: 'Example', say: c.exampleText, clips: [c.example].filter(Boolean) });
+    const qs = c.qs.filter((q) => mocks || q.set === 'P');
+    qs.forEach((q, j) => parts.push({ ci, k: 'q', qid: q.id, label: `Question · ${q.label}`, say: q.q,
+      clips: (j === 0 && c.qintro ? [c.qintro] : []).concat(q.clips.map((u) => u || SILENCE)) }));
+  });
+}
+const partKey = (p) => `${p.ci}-${p.k}-${p.qid || ''}`;
+
+const au = $('au');
+let pi = 0, clip = 0, playing = false;
+const speeds = [1, 1.15, 1.3, 1.5];
+let speed = store.get('speed', 1);
+
+function render() {
+  const p = parts[pi], c = DATA.chapters[p.ci];
+  $('w-dom').textContent = `Domain ${c.d}`;
+  $('w-n').textContent = `Topic ${p.ci + 1} of ${DATA.chapters.length}`;
+  $('p-title').textContent = c.title;
+  $('p-part').dataset.k = p.k;
+  $('p-label').textContent = p.label;
+  $('p-say').textContent = p.say || '';
+  $('p-gap').hidden = !(p.k === 'q' && p.clips[clip] === SILENCE);
+  $('p-bar').style.width = (100 * (pi + clip / Math.max(1, p.clips.length)) / parts.length).toFixed(2) + '%';
+  $('p-count').textContent = `Part ${pi + 1} of ${parts.length}`;
+  $('l-play').textContent = playing ? 'Pause' : 'Play';
+  $('b-play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  $('i-play').innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  document.querySelectorAll('.parts button.now, details.ch.now').forEach((e) => e.classList.remove('now'));
+  const b = document.querySelector(`.parts button[data-p="${partKey(p)}"]`);
+  if (b) { b.classList.add('now'); b.closest('details').classList.add('now'); }
+  if ('mediaSession' in navigator && 'MediaMetadata' in window)
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `${p.label}: ${c.title}`, artist: `Topic ${p.ci + 1} of ${DATA.chapters.length}`, album: 'AWS AI Practitioner podcast' });
+}
+
+function load(autoplay) {
+  const p = parts[pi];
+  if (!p.clips.length) { if (pi < parts.length - 1) { pi++; clip = 0; return load(autoplay); } return; }
+  au.src = p.clips[clip]; au.playbackRate = speed;
+  store.set('pos', { key: partKey(p), clip });
+  render();
+  if (autoplay) au.play().catch(() => { playing = false; render(); });
+}
+function go(newPi, autoplay = playing) { pi = Math.max(0, Math.min(parts.length - 1, newPi)); clip = 0; load(autoplay); }
+function nextPart() { if (pi < parts.length - 1) go(pi + 1); }
+// Back restarts the part if you are a few seconds in, otherwise goes to the part before.
+function prevPart() { if (clip > 0 || au.currentTime > 4) go(pi); else go(pi - 1); }
+const chapterStart = (ci) => parts.findIndex((p) => p.ci === ci);
+function nextCh() { const ci = parts[pi].ci; if (ci < DATA.chapters.length - 1) go(chapterStart(ci + 1)); }
+function prevCh() { const ci = parts[pi].ci, s = chapterStart(ci); go(pi > s || clip > 0 ? s : chapterStart(Math.max(0, ci - 1))); }
+
+function markDone(ci) { const d = store.get('done', []); if (!d.includes(ci)) store.set('done', d.concat(ci));
+  document.querySelector(`details.ch[data-ci="${ci}"]`)?.classList.add('done'); }
+au.addEventListener('ended', () => {
+  const p = parts[pi];
+  if (clip < p.clips.length - 1) { clip++; load(true); return; }
+  if (!parts[pi + 1] || parts[pi + 1].ci !== p.ci) markDone(p.ci);
+  if (pi < parts.length - 1) { pi++; clip = 0; load(true); } else { playing = false; render(); }
+});
+au.addEventListener('play', () => { playing = true; render(); });
+au.addEventListener('pause', () => { if (!au.ended) { playing = false; render(); } });
+au.addEventListener('timeupdate', () => { const p = parts[pi]; if (!au.duration) return;
+  $('p-bar').style.width = (100 * (pi + (clip + au.currentTime / au.duration) / p.clips.length) / parts.length).toFixed(2) + '%'; });
+au.addEventListener('error', () => { const p = parts[pi]; if (clip < p.clips.length - 1) { clip++; load(playing); } else if (pi < parts.length - 1) go(pi + 1); });
+
+$('b-play').onclick = () => { if (au.paused) au.play().catch(() => {}); else au.pause(); };
+$('b-next').onclick = nextPart; $('b-prev').onclick = prevPart;
+$('b-nextch').onclick = nextCh; $('b-prevch').onclick = prevCh;
+$('o-back').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 10); };
+const showSpeed = () => { $('o-speed').textContent = speed + '×'; };
+$('o-speed').onclick = () => { speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length]; au.playbackRate = speed; store.set('speed', speed); showSpeed(); };
+
+function setMocks(on) {
+  const cur = parts[pi]; mocks = on; store.set('mocks', on);
+  $('o-mocks').setAttribute('aria-pressed', String(on));
+  $('o-mocks').textContent = 'Mock questions: ' + (on ? 'on' : 'off');
+  document.body.classList.toggle('hide-mocks', !on);
+  buildParts();
+  if (cur) { const k = parts.findIndex((p) => partKey(p) === partKey(cur)); if (k >= 0) pi = k; else { pi = Math.max(0, chapterStart(cur.ci)); clip = 0; } }
+  DATA.chapters.forEach((c, ci) => { const el = document.querySelector(`[data-cm="${ci}"]`);
+    if (el) el.textContent = `${c.qs.filter((q) => mocks || q.set === 'P').length} Q`; });
+}
+$('o-mocks').onclick = () => { const wasAt = parts[pi]; setMocks(!mocks); if (partKey(parts[pi]) !== partKey(wasAt)) load(playing); else render(); };
+
+if ('mediaSession' in navigator) {
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+  h('play', () => au.play()); h('pause', () => au.pause());
+  h('nexttrack', nextPart); h('previoustrack', prevPart);
+  h('seekbackward', () => { au.currentTime = Math.max(0, au.currentTime - 10); });
+  h('seekforward', () => { au.currentTime = Math.min(au.duration || 0, au.currentTime + 10); });
+}
+
+// chapter list, grouped by domain
+const domName = (d) => (DATA.domains[d] || [''])[0];
+function renderList() {
+  const done = store.get('done', []);
+  let html = '', lastD = 0;
+  DATA.chapters.forEach((c, ci) => {
+    if (c.d !== lastD) { lastD = c.d; html += `<h2 class="dom">Domain ${c.d} <small>${esc(domName(c.d))}</small></h2>`; }
+    const items = [`<li><button type="button" data-p="${ci}-concept-"><span class="k">Concept</span><span class="t">${esc(c.hook)}</span></button></li>`,
+      `<li><button type="button" data-p="${ci}-example-"><span class="k">Example</span><span class="t">${esc(c.exampleText)}</span></button></li>`]
+      .concat(c.qs.map((q) => `<li class="${q.set === 'P' ? '' : 'mock'}"><button type="button" data-p="${ci}-q-${q.id}"><span class="k">${esc(q.label)}</span><span class="t">${esc(q.q)}</span></button></li>`));
+    html += `<details class="ch${done.includes(ci) ? ' done' : ''}" data-ci="${ci}"><summary><span class="num">${String(ci + 1).padStart(2, '0')}</span><span class="ct">${esc(c.title)}</span><span class="cm" data-cm="${ci}"></span></summary><ul class="parts">${items.join('')}</ul></details>`;
+  });
+  $('chapters').innerHTML = html;
+  $('chapters').addEventListener('click', (e) => { const b = e.target.closest('.parts button'); if (!b) return;
+    const k = parts.findIndex((p) => partKey(p) === b.dataset.p); if (k >= 0) go(k, true); });
+}
+
+renderList(); setMocks(mocks); showSpeed();
+const pos = store.get('pos', null);
+if (pos) { const k = parts.findIndex((p) => partKey(p) === pos.key); if (k >= 0) { pi = k; clip = Math.max(0, Math.min(pos.clip || 0, parts[k].clips.length - 1)); } }
+load(false);
+</script>
+</body>
+</html>

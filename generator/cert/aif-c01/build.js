@@ -21,6 +21,8 @@ const serviceReels = require('./service-reels.js');
 const questionReels = require('./question-reels.js');
 const QR_DATA = require('./question-reels-data.js');
 const QR_OUT = path.join(HERE, '..', '..', '..', 'aws-ai-practitioner-question-reels.html');
+const POD_OUT = path.join(HERE, '..', '..', '..', 'aws-ai-practitioner-podcast.html');
+const POD_EX = require('./podcast-examples.js');
 
 // Mock blueprint: 13/16/18/9/9 = 65, the 20/24/28/14/14 weights of 65.
 const MOCK_SPLIT = { 1: 13, 2: 16, 3: 18, 4: 9, 5: 9 };
@@ -154,6 +156,13 @@ const QR = questionReels({ QUESTIONS, TOPICS, DATA: QR_DATA, GLYPHS, ZONES });
 if (QR.errors.length) { console.error(QR.errors.map((e) => '  ✗ ' + e).join('\n')); console.error(`${QR.errors.length} error(s) in the question reels; nothing written.`); process.exit(1); }
 const qrFile = (id, k, text) => `qr-${id}-${k}-${key(text)}.mp3`;
 QR.topics.forEach((t, i) => QR.segs[i].forEach((text, k) => { if (text) script.push({ file: qrFile(t.id, k, text), text, br: '32k' }); }));
+// Podcast: per topic, the concept (the topic reel clips), a spoken example, then a lead-in to
+// that topic's question clips. Only the example and the lead-in are new recordings (pod- prefix).
+for (const t of TOPICS) if (!POD_EX[t.id] || POD_EX[t.id].length < 200) { console.error(`podcast-examples.js: topic ${t.id} needs an example of 200+ characters`); process.exit(1); }
+for (const id of Object.keys(POD_EX)) if (!TOPICS.some((t) => t.id === id)) { console.error(`podcast-examples.js: unknown topic ${id}`); process.exit(1); }
+const podText = (t) => ({ ex: 'An example. ' + POD_EX[t.id], qi: `Now the questions on ${t.title}. Each one pauses before the answer, so you can answer it in your head.` });
+const podFile = (id, kind, text) => `pod-${id}-${kind}-${key(text)}.mp3`;
+for (const t of TOPICS) for (const [kind, text] of Object.entries(podText(t))) script.push({ file: podFile(t.id, kind, text), text, br: '32k' });
 fs.writeFileSync(path.join(HERE, 'tts', 'script.json'), JSON.stringify({ voice: VOICE, segments: script }, null, 1));
 const have = new Set(fs.existsSync(AUDIO_DIR) ? fs.readdirSync(AUDIO_DIR) : []);
 const audio = {}; let recorded = 0;
@@ -192,6 +201,22 @@ const qrPage = fs.readFileSync(path.join(HERE, 'question-reels.html'), 'utf8')
   .replace('/*__DATA__*/null', () => JSON.stringify({ topics: QR.topics, motion: QR.motion, segs: QR.segs, stage: QR.stage, audio: qrAudio, voice: VOICE, maxRead: 40000,
     domains: DOMAINS, complete: QR.complete, total: QR.total }).replace(/</g, '\\u003c'));
 fs.writeFileSync(QR_OUT, qrPage);
+
+// The podcast is one audio queue over the clips above: no new diagrams, a chapter list to jump
+// around, and lock-screen controls through the Media Session API.
+let podMissing = 0;
+const podUrl = (f) => { if (have.has(f)) return '/audio/aif-c01/' + f; podMissing++; return null; };
+const podData = { domains: DOMAINS, chapters: TOPICS.map((t) => {
+  const tx = podText(t);
+  return { id: t.id, d: t.d, title: t.title, hook: t.hook,
+    concept: audio[t.id], example: podUrl(podFile(t.id, 'ex', tx.ex)), exampleText: POD_EX[t.id], qintro: podUrl(podFile(t.id, 'qi', tx.qi)),
+    qs: QR.topics.map((q, i) => [q, i]).filter(([q]) => q.topic === t.id).map(([q, i]) => ({ id: q.id, set: q.set, n: q.n, label: `${q.set === 'P' ? 'Practice' : 'Mock ' + q.set} ${q.n}`, q: QR.segs[i][0], clips: qrAudio[q.id] })) };
+}) };
+const podClips = podData.chapters.reduce((n, c) => n + c.concept.length + 2 + c.qs.reduce((m, q) => m + q.clips.filter(Boolean).length, 0), 0);
+const podPage = fs.readFileSync(path.join(HERE, 'podcast.html'), 'utf8')
+  .replace('/*__TOKENS__*/', () => block('tokens'))
+  .replace('/*__DATA__*/null', () => JSON.stringify(podData).replace(/</g, '\\u003c'));
+fs.writeFileSync(POD_OUT, podPage);
 
 // The service cheat sheet is static markup, so it works without JavaScript and prints whole.
 const escHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -237,3 +262,4 @@ console.log(`services: ${allServices.length} services in ${ZONES.length} places 
 console.log(`reels: ${TOPICS.length} reels | narration ${recorded}/${topicSegs} recorded (${VOICE}) | ${(reels.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), REELS_OUT)}`);
 console.log(`service reels: ${SVC.topics.length} reels | narration ${svcRecorded}/${svcTotal} recorded (${VOICE}) | ${(svcReels.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), SVC_REELS_OUT)}`);
 console.log(`question reels: ${QR.complete ? 'COMPLETE' : 'PILOT'} ${QR.covered} reels | questions covered ${QR.covered}/${QR.total}${QR.complete ? '' : ' (pilot: not all 187 yet)'} | narration ${qrRecorded}/${qrTotal} recorded (${VOICE}) | ${(qrPage.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), QR_OUT)}`);
+console.log(`podcast: ${TOPICS.length} chapters | ${podClips} clips | new narration ${TOPICS.length * 2 - podMissing}/${TOPICS.length * 2} recorded (${VOICE}) | ${(podPage.length / 1024).toFixed(0)} KB → ${path.relative(process.cwd(), POD_OUT)}`);
