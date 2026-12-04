@@ -70,3 +70,15 @@ The question reels estimate said about 75 seconds of speech and 56 MB for the fu
 
 The first pass of each batch of reel text failed the build on the same few rules (labels over 28 characters, a deciding phrase copied from an option rather than the stem, a rule over 110 characters, a reason that never named its option): 28, 29 and 14 errors in the first three batches. Each error was cheap to fix but would have been cheaper not to write. Lesson: when a generator validates authored text, put its limits at the top of the authoring brief and check them while writing. Source: `generator/cert/aif-c01/question-reels.js`.
 
+
+## 2026-12-04 — The local test server cannot seek, so a seek-based audio test proves nothing
+
+The preview server (Python `http.server`) ignores HTTP range requests, so setting `audio.currentTime` near the end does nothing and the podcast queue looked stuck. nginx in production serves ranges. Test audio queues locally by raising `playbackRate` to 16, not by seeking.
+
+## 2026-12-04 — A display rule beats the `hidden` attribute
+
+`.gap{display:inline-block}` overrode `hidden`, so the "pause" label showed during the concept. Any element toggled with `hidden` that also gets a display rule needs `[hidden]{display:none}` next to it. Found only by looking at the screenshot, not by the detector.
+
+## 2026-12-04 — Third drift of the hub: fix the structure, not the copy
+
+`build_index.py` carried card text as strings and the template lagged the page, so each hand edit drifted again (#27, third time). Backporting once does not hold; making the template the whole page and the script data-only does. Same root as "A generator is only the source of truth if its output still matches what is committed".
